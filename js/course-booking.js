@@ -267,6 +267,8 @@
         else if (j.code === "INVALID") { requestId = null; }
         return;
       }
+      // 追蹤：課程報名送出成功
+      try { if (window.fbq) fbq('track', 'Lead', { content_name: '動物溝通課程報名', content_category: courseName(j.course_id || course) }); if (window.gtag) gtag('event', 'generate_lead', { form: 'course_booking', course: courseName(j.course_id || course) }); } catch (e) {}
       showDone(j);
     } catch (e) {
       // 連線中斷時不確定是否已寫入：保留同一個 requestId，再按一次送出不會重複報名

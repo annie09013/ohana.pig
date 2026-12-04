@@ -9,6 +9,16 @@
   gtag('js', new Date());
   gtag('config', 'G-ZBSB9ESME2');
 </script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '669082996188276');
+fbq('track', 'PageView');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ohana 動物溝通｜預約</title>
@@ -201,6 +211,8 @@ $('#f').addEventListener('submit', async ev => {
       if(j.slots){ slots = j.slots; picked = null; renderDates(); }
       return;
     }
+    // 追蹤：預約送出成功
+    try { if (window.fbq) fbq('track', 'Lead', {content_name: '動物溝通預約', content_category: PLANS[plan]}); if (window.gtag) gtag('event', 'generate_lead', {form: 'reading_booking', plan: PLANS[plan]}); } catch (e) {}
     const p = parts(picked.date);
     $('#msg').textContent =
       '【預約確認】\n' +
