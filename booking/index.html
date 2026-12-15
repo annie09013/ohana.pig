@@ -1,88 +1,69 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBSB9ESME2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-ZBSB9ESME2');
-</script>
-<!-- Meta Pixel -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1148752071224386');
-fbq('track', 'PageView');
-</script>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ohana 動物溝通｜預約</title>
-<meta name="theme-color" content="#D9C4B2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+---
+layout: base
+title: 線上預約
+description: 預約小豬的動物溝通：選擇日期、方案和溝通類型，送出後在 LINE 與小豬確認時段與付款。
+fixed_book: false
+---
 <style>
-:root{--bg:#D9C4B2;--card:#F8F4EE;--ink:#51433C;--muted:#5f4f47;--line:#A99B93;--accent:#80685A;--soft:#E8CFCB;--ok:#6b6a4a;color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-main{max-width:520px;margin:0 auto;padding:40px 20px 64px}
-b,h1,h2{font-weight:400}
-h1,h2{font-family:"Huninn","Noto Sans TC",sans-serif;line-height:1.3;margin:0 0 8px}
-h1{font-size:30px}
-h2{font-size:24px}
-.lead{color:var(--muted);margin:0 0 20px}
-.steps{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 28px}
-.steps p{margin:0 0 6px}
-.steps ol{margin:0;padding-left:1.4em;color:var(--muted);font-size:15px}
-.steps li{margin-bottom:2px}
-fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
-legend{font-weight:400;margin-bottom:10px;padding:0}
-.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tile{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
-.tile b{display:block;font:400 21px/1.2 "Huninn","Noto Sans TC",sans-serif}
-.tile small{display:block;font-size:12px;line-height:1.4;color:var(--muted)}
-.tile em{display:block;font-style:normal;font-size:12px;color:var(--ok);margin-top:4px}
-.tile[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.tile[aria-pressed=true] small,.tile[aria-pressed=true] em{color:var(--soft)}
-.tile:disabled{opacity:.55;cursor:not-allowed}
-.tile:disabled em{color:var(--muted)}
-.opt{display:block;position:relative;margin-bottom:10px}
-.opt input{position:absolute;opacity:0}
-.opt>span{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
-.opt i{font-style:normal;color:var(--muted)}
-.opt small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
-.opt input:checked+span{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
-input[type=text]{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
-.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
-.rules{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:0 0 20px}
-.rules p{margin:0 0 6px;color:var(--ink);font-size:15px}
-.rules ul{margin:0;padding-left:1.2em}
-.rules li{margin-bottom:4px}
-.go{display:block;width:100%;text-align:center;text-decoration:none;font:400 17px/1.4 inherit;font-family:inherit;color:var(--card);background:var(--accent);border:0;border-radius:14px;padding:14px;cursor:pointer;margin-top:12px}
-.go.alt{background:var(--ink)}
-.go:disabled{opacity:.6;cursor:wait}
-.opt input:focus-visible+span,.tile:focus-visible,.go:focus-visible,input[type=text]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#err{color:#8f3d33;font-weight:500;margin:0 0 12px;min-height:1.7em}
-.note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
-#doneText{white-space:pre-line}
-.go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-#qrWrap{margin:16px 0}
-#qr{display:inline-block;background:var(--card);padding:12px;border:1.5px solid var(--line);border-radius:14px}
-#qr img,#qr canvas{display:block;max-width:100%;height:auto}
-pre{white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;font:15px/1.8 inherit;font-family:inherit;margin:16px 0 0}
+.bk{--bg:#D9C4B2;--card:#F8F4EE;--ink:#51433C;--muted:#5f4f47;--line:#A99B93;--accent:#80685A;--soft:#E8CFCB;--ok:#6b6a4a}
+.bk{color:var(--ink);font:16px/1.7 "Huninn","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;letter-spacing:normal}
+.bk{max-width:520px;margin:0 auto;padding:40px 20px 64px}
+.bk b,.bk h1,.bk h2{font-weight:400}
+.bk h1,.bk h2{font-family:"Huninn","Noto Sans TC",sans-serif;line-height:1.3;margin:0 0 8px}
+.bk h1{font-size:30px}
+.bk h2{font-size:24px}
+.bk .lead{color:var(--muted);margin:0 0 20px}
+.bk .bk-steps{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 28px}
+.bk .bk-steps p{margin:0 0 6px}
+.bk .bk-steps ol{margin:0;padding-left:1.4em;color:var(--muted);font-size:15px}
+.bk .bk-steps li{margin-bottom:2px}
+.bk fieldset{border:0;padding:0;margin:0 0 28px;min-width:0}
+.bk legend{font-weight:400;margin-bottom:10px;padding:0}
+.bk .dates{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bk .tile{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;text-align:center;cursor:pointer}
+.bk .tile b{display:block;font:400 21px/1.2 "Huninn","Noto Sans TC",sans-serif}
+.bk .tile small{display:block;font-size:12px;line-height:1.4;color:var(--muted)}
+.bk .tile em{display:block;font-style:normal;font-size:12px;color:var(--ok);margin-top:4px}
+.bk .tile[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.bk .tile[aria-pressed=true] small,.bk .tile[aria-pressed=true] em{color:var(--soft)}
+.bk .tile:disabled{opacity:.55;cursor:not-allowed}
+.bk .tile:disabled em{color:var(--muted)}
+.bk .opt{display:block;position:relative;margin-bottom:10px}
+.bk .opt input{position:absolute;opacity:0}
+.bk .opt>span{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.bk .opt i{font-style:normal;color:var(--muted)}
+.bk .opt small{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+.bk .opt input:checked+span{border-color:var(--accent);background:var(--soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.bk input[type=text]{width:100%;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.bk .hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.bk .rules{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;margin:0 0 20px}
+.bk .rules p{margin:0 0 6px;color:var(--ink);font-size:15px}
+.bk .rules ul{margin:0;padding-left:1.2em}
+.bk .rules li{margin-bottom:4px}
+.bk .go{display:block;width:100%;text-align:center;text-decoration:none;font:400 17px/1.4 inherit;font-family:inherit;color:var(--card);background:var(--accent);border:0;border-radius:14px;padding:14px;cursor:pointer;margin-top:12px}
+.bk .go.alt{background:var(--ink)}
+.bk .go:disabled{opacity:.6;cursor:wait}
+.bk .opt input:focus-visible+span,.bk .tile:focus-visible,.bk .go:focus-visible,.bk input[type=text]:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.bk #err{color:#8f3d33;font-weight:500;margin:0 0 12px;min-height:1.7em}
+.bk .note{font-size:14px;color:var(--muted);text-align:center;margin-top:12px}
+.bk #doneText{white-space:pre-line}
+.bk .go.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.bk #qrWrap{margin:16px 0}
+.bk #qr{display:inline-block;background:var(--card);padding:12px;border:1.5px solid var(--line);border-radius:14px}
+.bk #qr img,.bk #qr canvas{display:block;max-width:100%;height:auto}
+.bk pre{white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;font:15px/1.8 inherit;font-family:inherit;margin:16px 0 0}
+/* 跟全站樣式共用時的修正 */
+.bk b{background:none}
+.bk section{padding:0}
+.bk p+p{margin-top:0}
+.bk h1{font-weight:400;margin-bottom:8px}
+.bk .hint{margin-top:6px}
 </style>
-</head>
-<body>
-<main>
+<div class="bk">
   <h1>Ohana 動物溝通</h1>
-  <p class="lead">嗨～歡迎來到小豬的預約頁 🐷🤍<br>想知道孩子心裡在想什麼、有什麼感受嗎？讓小豬陪你們好好說說話。</p>
+  <p class="lead">嗨～歡迎來到小豬的預約頁 🐷🤍<br>想知道孩子心裡在想什麼、有什麼感受嗎？<br>讓小豬陪你們好好說說話。</p>
 
-  <div class="steps">
+  <div class="bk-steps">
     <p>🐾 預約流程</p>
     <ol>
       <li>選擇日期、方案和溝通類型，送出預約</li>
@@ -143,7 +124,7 @@ pre{white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-selec
     <p class="hint" id="copyhint"></p>
     <button class="go ghost" id="again" type="button">預約下一個日期</button>
   </section>
-</main>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
@@ -280,5 +261,3 @@ load();
   if (r) { r.checked = true; r.dispatchEvent(new Event("change", { bubbles: true })); }
 })();
 </script>
-</body>
-</html>
